@@ -1,0 +1,78 @@
+{
+  "name": "fulfillment-cx-integrations",
+  "version": "4.0.6-Mapfre-CX",
+  "description": "develop version dated on 2025/08/22",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "archetype": "cp ../../utils/scripts/Makefile env/MakefileCommons && tar -cvzf ${npm_package_name}.tgz --exclude='node_modules' --exclude='package-lock.json' --exclude='dist' --exclude='*skeleton.tgz' * .[^.]*",
+    "audit": "(npm i --ignore-scripts || npm run clean && npm i --ignore-scripts) && npm audit --audit-level=high && exit $?",
+    "build": "npm run audit && tsc && npm run eslint",
+    "build-local": "cp ./env/.env.local ./env/.env && npm run build",
+    "clean": "rm -rf node_modules dist package-lock.json *.tgz || true",
+    "clean-build": "npm run clean && npm run build",
+    "compile-eslint": "cd ../../ && npm run build-eslint",
+    "deploy": "gcloud app deploy app.yaml --project={GCPNAMEPROJECT} --version={VERSIONTODEPLOY}",
+    "enable-eslint": "cp -r ../../eslintRules/package.json ../../",
+    "eslint": "npm run git-hook && npm run enable-eslint && npm run compile-eslint",
+    "git-hook": "cd ../../eslintRules && npm run git-hook",
+    "lint": "cd ../../eslintRules && npm run lint",
+    "lint-cloud-build": "cd ../../ && npm run lint-cloud-build --libtolint=$npm_config_path/src/**/*",
+    "lint-local": "path=`pwd | rev | cut -d'/' -f 1,2 | rev` && cd ../../ && npm run lint-local --libtolint=$path/src/**/*",
+    "pre-deploy": "./node_modules/typescript/bin/tsc",
+    "preinstall": "echo \"\\x1b[32m[Emergya Preinstall Clear Cache NPM]\" && npm cache clean --force",
+    "start": "node ./dist/index.js",
+    "start:watch": "nodemon",
+    "test": "npm ls --depth=0 || npm i && jest --useStderr",
+    "test-cloud-build": "npm run clean && npm run audit && tsc"
+  },
+  "author": "Emergya",
+  "license": "MIT",
+  "homepage": "https://www.emergyadigital.com",
+  "dependencies": {
+    "@google-cloud/secret-manager": "4.2.2",
+    "emergya-fulfillment-cx": "https://gcp-pro-chatbotsvc-5b00.ew.r.appspot.com/develop/emergya-fulfillment-cx.tgz",
+    "fastify": "^3.11.0",
+    "fastify-cors": "^5.2.0",
+    "typescript": "^4.1.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^27.0.2",
+    "@types/node": "17.0.0",
+    "@types/supertest": "^2.0.5",
+    "jest": "^27.2.4",
+    "nodemon": "^2.0.0",
+    "supertest": "^4.0.2",
+    "ts-jest": "^27.0.5",
+    "ts-node": "^9.0.0"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "**/*.test.ts",
+      "**/*.spec.ts",
+      ".git",
+      "node_modules"
+    ],
+    "watch": [
+      "src"
+    ],
+    "exec": "node --inspect=5859 -r ts-node/register src/index.ts",
+    "ext": "ts"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".spec.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
+  }
+}

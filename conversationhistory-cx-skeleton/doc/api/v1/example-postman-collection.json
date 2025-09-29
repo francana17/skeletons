@@ -1,0 +1,119 @@
+{
+	"info": {
+		"_postman_id": "6df6b9be-7d67-418a-b3cb-266faa3ea0be",
+		"name": "point-solution",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Conversation History - 202 (Acepted )",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"request\": {\n            \"params\": {},\n            \"raw\": {\n                \"IncomingMessage\": {\n                    \"_readableState\": [\n                        \"ReadableState\"\n                    ],\n                    \"readable\": false,\n                    \"_events\": {},\n                    \"_eventsCount\": 1,\n                    \"_maxListeners\": \"undefined\",\n                    \"socket\": {},\n                    \"connection\": {},\n                    \"httpVersionMajor\": 1,\n                    \"httpVersionMinor\": 1,\n                    \"httpVersion\": 1.1,\n                    \"complete\": true,\n                    \"headers\": {},\n                    \"rawHeaders\": {},\n                    \"trailers\": {},\n                    \"rawTrailers\": [],\n                    \"aborted\": false,\n                    \"upgrade\": false,\n                    \"url\": \"/v1/dispatcher\",\n                    \"method\": \"POST\",\n                    \"statusCode\": null,\n                    \"statusMessage\": null,\n                    \"client\": [],\n                    \"_consuming\": true,\n                    \"_dumped\": false,\n                    \"id\": 1,\n                    \"originalUrl\": \" /v1/dispatcher\",\n                    \"hostname\": \"localhost:3000\",\n                    \"ip\": \"127.0.0.1\",\n                    \"ips\": \"undefined\",\n                    \"log\": {},\n                    \"Symbol(kCapture)\": false\n                }\n            },\n            \"query\": {},\n            \"headers\": {\n                \"content-type\": \"application/json\",\n                \"user-agent\": \"PostmanRuntime/7.23.0\",\n                \"accept\": \"*/*\",\n                \"cache-control\": \"no-cache\",\n                \"postman-token\": \"92de66d4-8bef-44ef-a291-a9f44e36091c\",\n                \"host\": \"localhost:3000\",\n                \"accept-encoding\": \"gzip, deflate, br\",\n                \"content-length\": \"349\",\n                \"connection\": \"keep-alive\"\n            },\n            \"log\": {\n                \"child\": {},\n                \"[Symbol(fastify.disableRequestLogging)]\": false\n            },\n            \"body\": {\n                \"queryInput\": {\n                    \"text\": {\n                        \"text\": \"hola\",\n                        \"languageCode\": \"es\"\n                    }\n                },\n                \"queryParams\": {\n                    \"sessionID\": \"61862723025538184\",\n                    \"timeZone\": \"Europe/Madrid\",\n                    \"payload\": {\n                        \"source\": \"web\",\n                        \"userId\": \"WEB-USER-1572334129564-68544770010307810\"\n                    }\n                }\n            },\n            \"ip\": \"127.0.0.1\",\n            \"ips\": \"undefined\",\n            \"hostname\": \"localhost:3000\"\n        },\n        \"payload\": {\n            \"responseId\": \"4a1e09b5-70be-4f2e-87e4-7918ebba344f-19db3199\",\n            \"queryResult\": {\n                \"fulfillmentMessages\": [\n                    {\n                        \"platform\": \"PLATFORM_UNSPECIFIED\",\n                        \"payload\": {\n                            \"type\": \"text\",\n                            \"responses\": [\n                                {\n                                    \"channel\": \"web\",\n                                    \"text\": \"funciona test-chat :)\"\n                                }\n                            ]\n                        },\n                        \"message\": \"payload\"\n                    }\n                ],\n                \"outputContexts\": [],\n                \"queryText\": \"hola\",\n                \"speechRecognitionConfidence\": 0,\n                \"action\": \"\",\n                \"parameters\": {},\n                \"allRequiredParamsPresent\": true,\n                \"fulfillmentText\": \"\",\n                \"webhookSource\": \"\",\n                \"webhookPayload\": null,\n                \"intent\": {\n                    \"inputContextNames\": [],\n                    \"events\": [],\n                    \"trainingPhrases\": [],\n                    \"outputContexts\": [],\n                    \"parameters\": [],\n                    \"messages\": [],\n                    \"defaultResponsePlatforms\": [],\n                    \"followupIntentInfo\": [],\n                    \"name\": \"projects/test-chat-9707e/agent/intents/4494ddd1-ff36-4796-87e5-f318eaeb97e1\",\n                    \"displayName\": \"TestAgent\",\n                    \"priority\": 0,\n                    \"isFallback\": false,\n                    \"webhookState\": \"WEBHOOK_STATE_UNSPECIFIED\",\n                    \"action\": \"\",\n                    \"resetContexts\": false,\n                    \"rootFollowupIntentName\": \"\",\n                    \"parentFollowupIntentName\": \"\",\n                    \"mlDisabled\": false\n                },\n                \"intentDetectionConfidence\": 1,\n                \"diagnosticInfo\": null,\n                \"languageCode\": \"es\",\n                \"sentimentAnalysisResult\": null\n            },\n            \"webhookStatus\": null,\n            \"outputAudio\": \"<Buffer 52 49 46 46 04 02 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 01 00 c0 5d 00 00 80 bb 00 00 02 00 10 00 64 61 74 61 e0 01 00 00 00 00 00 00 00 00 ... 474 more bytes>\",\n            \"outputAudioConfig\": {\n                \"audioEncoding\": \"OUTPUT_AUDIO_ENCODING_LINEAR_16\",\n                \"sampleRateHertz\": 0,\n                \"synthesizeSpeechConfig\": null\n            }\n        },\n        \"infoPubSub\": {\n            \"tag\": \"tag1\",\n            \"orchestratorConfidence\": 1,\n            \"orchestratorAgent\": \"agent\"\n        }\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3010/v1/conversation-history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3010",
+					"path": [
+						"v1",
+						"conversation-history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Conversation History - 400 (Bad Request)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"reque\": {\n            \"params\": {},\n            \"raw\": {\n                \"IncomingMessage\": {\n                    \"_readableState\": [\n                        \"ReadableState\"\n                    ],\n                    \"readable\": false,\n                    \"_events\": {},\n                    \"_eventsCount\": 1,\n                    \"_maxListeners\": \"undefined\",\n                    \"socket\": {},\n                    \"connection\": {},\n                    \"httpVersionMajor\": 1,\n                    \"httpVersionMinor\": 1,\n                    \"httpVersion\": 1.1,\n                    \"complete\": true,\n                    \"headers\": {},\n                    \"rawHeaders\": {},\n                    \"trailers\": {},\n                    \"rawTrailers\": [],\n                    \"aborted\": false,\n                    \"upgrade\": false,\n                    \"url\": \"/v1/dispatcher\",\n                    \"method\": \"POST\",\n                    \"statusCode\": null,\n                    \"statusMessage\": null,\n                    \"client\": [],\n                    \"_consuming\": true,\n                    \"_dumped\": false,\n                    \"id\": 1,\n                    \"originalUrl\": \" /v1/dispatcher\",\n                    \"hostname\": \"localhost:3000\",\n                    \"ip\": \"127.0.0.1\",\n                    \"ips\": \"undefined\",\n                    \"log\": {},\n                    \"Symbol(kCapture)\": false\n                }\n            },\n            \"query\": {},\n            \"headers\": {\n                \"content-type\": \"application/json\",\n                \"user-agent\": \"PostmanRuntime/7.23.0\",\n                \"accept\": \"*/*\",\n                \"cache-control\": \"no-cache\",\n                \"postman-token\": \"92de66d4-8bef-44ef-a291-a9f44e36091c\",\n                \"host\": \"localhost:3000\",\n                \"accept-encoding\": \"gzip, deflate, br\",\n                \"content-length\": \"349\",\n                \"connection\": \"keep-alive\"\n            },\n            \"log\": {\n                \"child\": {},\n                \"[Symbol(fastify.disableRequestLogging)]\": false\n            },\n            \"body\": {\n                \"queryInput\": {\n                    \"text\": {\n                        \"text\": \"hola\",\n                        \"languageCode\": \"es\"\n                    }\n                },\n                \"queryParams\": {\n                    \"sessionID\": \"61862723025538184\",\n                    \"timeZone\": \"Europe/Madrid\",\n                    \"payload\": {\n                        \"source\": \"web\",\n                        \"userId\": \"WEB-USER-1572334129564-68544770010307810\"\n                    }\n                }\n            },\n            \"ip\": \"127.0.0.1\",\n            \"ips\": \"undefined\",\n            \"hostname\": \"localhost:3000\"\n        },\n        \"payload\": {\n            \"responseId\": \"4a1e09b5-70be-4f2e-87e4-7918ebba344f-19db3199\",\n            \"queryResult\": {\n                \"fulfillmentMessages\": [\n                    {\n                        \"platform\": \"PLATFORM_UNSPECIFIED\",\n                        \"payload\": {\n                            \"type\": \"text\",\n                            \"responses\": [\n                                {\n                                    \"channel\": \"web\",\n                                    \"text\": \"funciona test-chat :)\"\n                                }\n                            ]\n                        },\n                        \"message\": \"payload\"\n                    }\n                ],\n                \"outputContexts\": [],\n                \"queryText\": \"hola\",\n                \"speechRecognitionConfidence\": 0,\n                \"action\": \"\",\n                \"parameters\": {},\n                \"allRequiredParamsPresent\": true,\n                \"fulfillmentText\": \"\",\n                \"webhookSource\": \"\",\n                \"webhookPayload\": null,\n                \"intent\": {\n                    \"inputContextNames\": [],\n                    \"events\": [],\n                    \"trainingPhrases\": [],\n                    \"outputContexts\": [],\n                    \"parameters\": [],\n                    \"messages\": [],\n                    \"defaultResponsePlatforms\": [],\n                    \"followupIntentInfo\": [],\n                    \"name\": \"projects/test-chat-9707e/agent/intents/4494ddd1-ff36-4796-87e5-f318eaeb97e1\",\n                    \"displayName\": \"TestAgent\",\n                    \"priority\": 0,\n                    \"isFallback\": false,\n                    \"webhookState\": \"WEBHOOK_STATE_UNSPECIFIED\",\n                    \"action\": \"\",\n                    \"resetContexts\": false,\n                    \"rootFollowupIntentName\": \"\",\n                    \"parentFollowupIntentName\": \"\",\n                    \"mlDisabled\": false\n                },\n                \"intentDetectionConfidence\": 1,\n                \"diagnosticInfo\": null,\n                \"languageCode\": \"es\",\n                \"sentimentAnalysisResult\": null\n            },\n            \"webhookStatus\": null,\n            \"outputAudio\": \"<Buffer 52 49 46 46 04 02 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 01 00 c0 5d 00 00 80 bb 00 00 02 00 10 00 64 61 74 61 e0 01 00 00 00 00 00 00 00 00 ... 474 more bytes>\",\n            \"outputAudioConfig\": {\n                \"audioEncoding\": \"OUTPUT_AUDIO_ENCODING_LINEAR_16\",\n                \"sampleRateHertz\": 0,\n                \"synthesizeSpeechConfig\": null\n            }\n        },\n        \"infoPubSub\": {\n            \"tag\": \"tag1\",\n            \"orchestratorConfidence\": 1,\n            \"orchestratorAgent\": \"agent\"\n        }\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3010/v1/conversation-history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3010",
+					"path": [
+						"v1",
+						"conversation-history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Conversation History - 401 ( Unauthorized )",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"request\": {\n            \"params\": {},\n            \"raw\": {\n                \"IncomingMessage\": {\n                    \"_readableState\": [\n                        \"ReadableState\"\n                    ],\n                    \"readable\": false,\n                    \"_events\": {},\n                    \"_eventsCount\": 1,\n                    \"_maxListeners\": \"undefined\",\n                    \"socket\": {},\n                    \"connection\": {},\n                    \"httpVersionMajor\": 1,\n                    \"httpVersionMinor\": 1,\n                    \"httpVersion\": 1.1,\n                    \"complete\": true,\n                    \"headers\": {},\n                    \"rawHeaders\": {},\n                    \"trailers\": {},\n                    \"rawTrailers\": [],\n                    \"aborted\": false,\n                    \"upgrade\": false,\n                    \"url\": \"/v1/dispatcher\",\n                    \"method\": \"POST\",\n                    \"statusCode\": null,\n                    \"statusMessage\": null,\n                    \"client\": [],\n                    \"_consuming\": true,\n                    \"_dumped\": false,\n                    \"id\": 1,\n                    \"originalUrl\": \" /v1/dispatcher\",\n                    \"hostname\": \"localhost:3000\",\n                    \"ip\": \"127.0.0.1\",\n                    \"ips\": \"undefined\",\n                    \"log\": {},\n                    \"Symbol(kCapture)\": false\n                }\n            },\n            \"query\": {},\n            \"headers\": {\n                \"content-type\": \"application/json\",\n                \"user-agent\": \"PostmanRuntime/7.23.0\",\n                \"accept\": \"*/*\",\n                \"cache-control\": \"no-cache\",\n                \"postman-token\": \"92de66d4-8bef-44ef-a291-a9f44e36091c\",\n                \"host\": \"localhost:3000\",\n                \"accept-encoding\": \"gzip, deflate, br\",\n                \"content-length\": \"349\",\n                \"connection\": \"keep-alive\"\n            },\n            \"log\": {\n                \"child\": {},\n                \"[Symbol(fastify.disableRequestLogging)]\": false\n            },\n            \"body\": {\n                \"queryInput\": {\n                    \"text\": {\n                        \"text\": \"hola\",\n                        \"languageCode\": \"es\"\n                    }\n                },\n                \"queryParams\": {\n                    \"sessionID\": \"61862723025538184\",\n                    \"timeZone\": \"Europe/Madrid\",\n                    \"payload\": {\n                        \"source\": \"web\",\n                        \"userId\": \"WEB-USER-1572334129564-68544770010307810\"\n                    }\n                }\n            },\n            \"ip\": \"127.0.0.1\",\n            \"ips\": \"undefined\",\n            \"hostname\": \"localhost:3000\"\n        },\n        \"payload\": {\n            \"responseId\": \"4a1e09b5-70be-4f2e-87e4-7918ebba344f-19db3199\",\n            \"queryResult\": {\n                \"fulfillmentMessages\": [\n                    {\n                        \"platform\": \"PLATFORM_UNSPECIFIED\",\n                        \"payload\": {\n                            \"type\": \"text\",\n                            \"responses\": [\n                                {\n                                    \"channel\": \"web\",\n                                    \"text\": \"funciona test-chat :)\"\n                                }\n                            ]\n                        },\n                        \"message\": \"payload\"\n                    }\n                ],\n                \"outputContexts\": [],\n                \"queryText\": \"hola\",\n                \"speechRecognitionConfidence\": 0,\n                \"action\": \"\",\n                \"parameters\": {},\n                \"allRequiredParamsPresent\": true,\n                \"fulfillmentText\": \"\",\n                \"webhookSource\": \"\",\n                \"webhookPayload\": null,\n                \"intent\": {\n                    \"inputContextNames\": [],\n                    \"events\": [],\n                    \"trainingPhrases\": [],\n                    \"outputContexts\": [],\n                    \"parameters\": [],\n                    \"messages\": [],\n                    \"defaultResponsePlatforms\": [],\n                    \"followupIntentInfo\": [],\n                    \"name\": \"projects/test-chat-9707e/agent/intents/4494ddd1-ff36-4796-87e5-f318eaeb97e1\",\n                    \"displayName\": \"TestAgent\",\n                    \"priority\": 0,\n                    \"isFallback\": false,\n                    \"webhookState\": \"WEBHOOK_STATE_UNSPECIFIED\",\n                    \"action\": \"\",\n                    \"resetContexts\": false,\n                    \"rootFollowupIntentName\": \"\",\n                    \"parentFollowupIntentName\": \"\",\n                    \"mlDisabled\": false\n                },\n                \"intentDetectionConfidence\": 1,\n                \"diagnosticInfo\": null,\n                \"languageCode\": \"es\",\n                \"sentimentAnalysisResult\": null\n            },\n            \"webhookStatus\": null,\n            \"outputAudio\": \"<Buffer 52 49 46 46 04 02 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 01 00 c0 5d 00 00 80 bb 00 00 02 00 10 00 64 61 74 61 e0 01 00 00 00 00 00 00 00 00 ... 474 more bytes>\",\n            \"outputAudioConfig\": {\n                \"audioEncoding\": \"OUTPUT_AUDIO_ENCODING_LINEAR_16\",\n                \"sampleRateHertz\": 0,\n                \"synthesizeSpeechConfig\": null\n            }\n        },\n        \"infoPubSub\": {\n            \"tag\": \"tag1\",\n            \"orchestratorConfidence\": 1,\n            \"orchestratorAgent\": \"agent\"\n        }\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3010/v1/conversation-history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3010",
+					"path": [
+						"v1",
+						"conversation-history"
+					]
+				},
+				"description": "To make this test, the next environment variable must be empty:\n\nEMERGYA_SERVER_SECURITY_CHECK_PATTERN"
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}

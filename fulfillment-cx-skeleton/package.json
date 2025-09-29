@@ -1,0 +1,84 @@
+{
+  "name": "fulfillment-cx-skeleton",
+  "version": "4.0.6-Mapfre-CX",
+  "description": "develop version dated on 2025/08/22",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "archetype": "cp ../../utils/scripts/Makefile env/MakefileCommons && tar -cvzf ${npm_package_name}.tgz --exclude='node_modules' --exclude='package-lock.json' --exclude='dist' --exclude='*skeleton.tgz' * .[^.]*",
+    "audit": "(npm run key-add || true) && (npm i --ignore-scripts || npm run clean && npm i --ignore-scripts) && npm audit --audit-level=high && exit $?",
+    "audit-windows": "(npm run key-add-windows || true) && (npm i --ignore-scripts || npm run clean-windows && npm i --ignore-scripts) && npm audit --audit-level=high && exit $?",
+    "build": "npm run audit && npm run key-remove && tsc && npm run eslint",
+    "build-windows": "npm run audit-windows && npm run key-remove-windows && tsc",
+    "build-local": "cp ./env/.env.local ./env/.env && npm run build",
+    "clean": "rm -rf node_modules dist package-lock.json *.tgz || true",
+    "clean-windows": "rmdir /s /q node_modules dist && del /f package-lock.json *.tgz || echo 'Script executed sucessfully'",
+    "clean-build": "npm run clean && npm run build",
+    "clean-build-windows": "npm run clean-windows && npm run build-windows",
+    "compile-eslint": "cd ../../ && npm run build-eslint",
+    "deploy": "npm run key-add && gcloud app deploy app.yaml --project={GCPNAMEPROJECT} --version={VERSIONTODEPLOY} && npm run key-remove",
+    "enable-eslint": "cp -r ../../eslintRules/package.json ../../",
+    "eslint": "npm run git-hook && npm run enable-eslint && npm run compile-eslint",
+    "git-hook": "cd ../../eslintRules && npm run git-hook",
+    "key-add": "local_key=`(grep -shE 'key=(.*)' ./mapfre.properties ../mapfre.properties ../../mapfre.properties ../../../mapfre.properties ../../../../mapfre.properties | head -1 2> /dev/null || echo\"\") | sed -E 's#key=(.*)#\\1#'` && [ ! -z \"$local_key\" ] && (sed -i.bk -E \"s#https:\\/\\/mapfre-libraries-dot-gcp-pro-chatbotsvc-5b00\\.ew\\.r\\.appspot\\.com\\/(.*)\\/(.+)\\.tgz(.)(\\,){0,1}\\$#https:\\/\\/mapfre-libraries-dot-gcp-pro-chatbotsvc-5b00\\.ew\\.r\\.appspot\\.com\\/\\1\\/\\2.tgz?key=\"$local_key\"\\3\\4#g\" package.json) && rm package.json.bk || echo \"No key found\"",
+    "key-add-windows": "key-add.bat",
+    "key-remove": "(sed -i.bk -E \"s#https:\\/\\/mapfre-libraries-dot-gcp-pro-chatbotsvc-5b00\\.ew\\.r\\.appspot\\.com\\/(.*)\\/(.+)\\.tgz\\?key=([0-9a-zA-Z\\-]+)(.)(\\,){0,1}#https:\\/\\/mapfre-libraries-dot-gcp-pro-chatbotsvc-5b00\\.ew\\.r\\.appspot\\.com\\/\\1\\/\\2.tgz\\4\\5#g\" package.json) && rm package.json.bk",
+    "key-remove-windows": "key-remove.bat",
+    "lint": "cd ../../eslintRules && npm run lint",
+    "lint-cloud-build": "cd ../../ && npm run lint-cloud-build --libtolint=$npm_config_path/src/**/*",
+    "lint-local": "path=`pwd | rev | cut -d'/' -f 1,2 | rev` && cd ../../ && npm run lint-local --libtolint=$path/src/**/*",
+    "pre-deploy": "./node_modules/typescript/bin/tsc",
+    "preinstall": "echo \"\\x1b[32m[Emergya Preinstall Clear Cache NPM]\" && npm cache clean --force",
+    "start": "node ./dist/index.js",
+    "start:watch": "nodemon",
+    "test": "(npm run key-add || true) && npm ls --depth=0 || npm i && npm run key-remove && jest --useStderr",
+    "test-cloud-build": "npm run clean && npm run audit && tsc && npm run key-remove"
+  },
+  "author": "Emergya",
+  "license": "MIT",
+  "homepage": "https://www.emergyadigital.com",
+  "dependencies": {
+    "@fastify/cors": "^8.2.0",
+    "@google-cloud/secret-manager": "5.3.0",
+    "emergya-fulfillment-cx": "https://mapfre-libraries-dot-gcp-pro-chatbotsvc-5b00.ew.r.appspot.com/develop/emergya-fulfillment-cx.tgz",
+    "fastify": "4.28.1",
+    "typescript": "5.0.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^27.0.2",
+    "@types/node": "17.0.0",
+    "jest": "^28.0.3",
+    "nodemon": "^3.0.2",
+    "ts-jest": "^28.0.8",
+    "ts-node": "10.9.1"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "**/*.test.ts",
+      "**/*.spec.ts",
+      ".git",
+      "node_modules"
+    ],
+    "watch": [
+      "src"
+    ],
+    "exec": "node --inspect=5859 -r ts-node/register src/index.ts",
+    "ext": "ts"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".spec.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
+  }
+}

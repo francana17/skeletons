@@ -1,0 +1,20 @@
+# [START runtime]
+runtime: nodejs18
+service: default
+instance_class: F1
+handlers:
+  # Entry points limited to /v1/alexa, /v1/dispatcher and /v1/whatsapp. Add more entry points: /((v1/)?(alexa|dispatcher|whatsapp|{newEntryPoint})|_ah/warmup){1,}
+- url: /((v1/)(dispatcher)|_ah/warmup){1,}
+  script: auto
+  secure: always
+### Note: the following 2 lines must be uncommented if the Redis is activated
+#vpc_access_connector:
+#  name: projects/point-solutions-test/locations/europe-west1/connectors/redis-conversation
+### Note: the following 6 lines must be uncommented if the service is active in health-check mode
+#inbound_services:
+#  - warmup
+#automatic_scaling:
+#  min_instances: 1
+#  max_instances: 2
+#  min_idle_instances: 1
+# [END runtime]

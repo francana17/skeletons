@@ -1,0 +1,17 @@
+assets/
+doc/
+node_modules/
+src/
+.eslintignore
+.eslintrc.json
+.gitignore
+README.md
+tsconfig.json
+.git
+package-lock.json
+/src
+*.tgz
+/env/Makefile
+/env/MakefileCommons
+/env/.env.*
+/env/README.md

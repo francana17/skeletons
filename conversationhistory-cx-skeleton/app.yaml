@@ -1,0 +1,18 @@
+# [START runtime]
+runtime: nodejs18
+service: conversationhistory
+instance_class: F1
+handlers:
+  # Entry points limited to /v1/conversation-history. Add more entry points: /((v1/)(conversation-history|{newEntryPoint})|_ah/warmup)
+- url: /((v1/)(conversation-history)|_ah/warmup)
+  script: auto
+### Note: the following 2 lines must be uncommented if the Redis is activated
+#vpc_access_connector:
+#  name: projects/{project}/locations/europe-west1/connectors/redis-conversation
+### Note: the following 6 lines must be uncommented if the service is active in health-check mode
+#inbound_services:
+#  - warmup
+automatic_scaling:
+  min_instances: 0
+  max_instances: 2
+# [END runtime]
